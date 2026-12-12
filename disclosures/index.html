@@ -69,6 +69,23 @@
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 26px}
   .card p{color:var(--muted);font-size:16px;margin-bottom:10px}
+  .beyond{padding-top:0}
+  .beyond .intro{color:var(--muted);max-width:760px;margin-bottom:18px}
+  .bstats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+  details.grp{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff}
+  details.grp>summary{cursor:pointer;list-style:none;padding:16px 22px;display:flex;align-items:center;gap:12px;font-weight:600;color:#13201a}
+  details.grp>summary::-webkit-details-marker{display:none}
+  details.grp>summary::after{content:"+";font-size:22px;font-weight:400;color:var(--muted)}
+  details.grp[open]>summary::after{content:"\2212"}
+  details.grp>summary small{font-weight:400;color:var(--muted);font-size:14px;margin-left:auto}
+  .gbody{padding:0 22px 18px;color:var(--muted);font-size:15px}
+  .gbody p{margin-bottom:10px}
+  .vlist{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+  .vlist span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--ink);background:var(--soft)}
+  .vlist span b{color:#13201a}
+  details.case{border-left:3px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0;margin:14px 0 0;padding:10px 16px}
+  details.case>summary{cursor:pointer;color:#13201a;font-weight:600}
+  details.case p{margin:8px 0 0}
   footer{padding:30px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line);text-align:center}
   .social-mini{display:inline-flex;gap:9px;align-items:center}.social-mini a{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:50%;color:var(--muted);border:1px solid var(--line);background:#fff;transition:.15s}.social-mini a:hover{color:var(--accent);border-color:var(--accent)}.social-mini svg{width:15px;height:15px;fill:currentColor}.social-foot{display:flex;justify-content:center;gap:9px;margin:0 auto 16px}
   @media (max-width:960px){
@@ -251,6 +268,62 @@
       <p>More reports are in coordinated disclosure with vendors. They'll be added here once fixes ship and the vendor publishes.</p>
       <p>Last checked December 12, 2026.</p>
     </div>
+  </section>
+
+  <section class="beyond">
+    <h2>Beyond the public record</h2>
+    <p class="intro">Since early 2026 I've filed 85 reports with vendors and maintainers, including the 2026 advisories above. Most aren't public yet, so they're summarized here by vendor only. Details go up once a fix ships and the vendor publishes.</p>
+    <div class="bstats">
+      <div class="stat"><b>85</b><span>reports filed in 2026</span></div>
+      <div class="stat"><b>43</b><span>open with vendors</span></div>
+      <div class="stat"><b>17</b><span>accepted or fixed</span></div>
+      <div class="stat"><b>14</b><span>found independently (duplicates)</span></div>
+    </div>
+
+    <details class="grp">
+      <summary>Open with vendors <small>43 reports</small></summary>
+      <div class="gbody">
+        <p>Reported and waiting on triage, a fix or a bulletin. No details until the vendor publishes.</p>
+        <div class="vlist">
+          <span><b>NVIDIA</b> 17</span><span><b>Nous Research</b> (Hermes Agent) 3</span><span><b>Continue</b> 3</span>
+          <span><b>AMD</b> 2 · CVEs assigned, under embargo</span><span><b>Cursor</b> 2</span><span><b>Moonshot AI</b> (Kimi Code) 2</span>
+          <span><b>CrewAI</b> 2</span><span><b>PureFi</b> 2</span><span><b>Cline</b> 1</span><span><b>xAI</b> (Grok CLI) 1</span>
+          <span><b>OGX</b> 1</span><span><b>ByteDance</b> (Trae Agent) 1</span><span><b>Goose</b> 1</span><span><b>LastMile AI</b> (mcp-agent) 1</span>
+          <span><b>LiteLLM</b> 1</span><span><b>mcp-use</b> 1</span><span><b>OpenCode</b> 1</span><span><b>Windsurf</b> 1</span>
+        </div>
+      </div>
+    </details>
+
+    <details class="grp">
+      <summary>Accepted or fixed <small>17 reports</small></summary>
+      <div class="gbody">
+        <p>Accepted, fixed or credited by the vendor. Those marked <i>public</i> are in the table above; the rest are waiting on the vendor's advisory. Cursor, Gemini CLI and Kimi Code were fixed but credited to an earlier reporter, so they also count under "Found independently".</p>
+        <div class="vlist">
+          <span><b>Nous Research</b> (Hermes Agent) 4 · 2 public</span><span><b>Git MCP server</b> 2 · public</span><span><b>OGX</b> 1 · public</span>
+          <span><b>Pydantic AI</b> 1 · public</span><span><b>Frappe</b> 1 · public</span><span><b>NVIDIA</b> 1 · fixed, bulletin pending</span>
+          <span><b>LangChain</b> (LangGraph JS) 1</span><span><b>vLLM</b> 1</span><span><b>OpenCode</b> 1</span><span><b>Asymptote Labs</b> (agent-beacon) 1</span>
+          <span><b>Cursor</b> 1</span><span><b>Google</b> (Gemini CLI) 1</span><span><b>Moonshot AI</b> (Kimi Code) 1</span>
+        </div>
+      </div>
+    </details>
+
+    <details class="grp">
+      <summary>Found independently <small>14 reports</small></summary>
+      <div class="gbody">
+        <p>Bugs I found and reported on my own that turned out to match an earlier report, so credit went to the first reporter. Where the fix and the original advisory are public, the case is described below. The rest stay as counts until they're fixed.</p>
+        <div class="vlist">
+          <span><b>Google</b> (Gemini CLI) 3</span><span><b>Anthropic</b> (Claude Code) 2</span><span><b>OpenAI</b> (Codex) 2</span>
+          <span><b>xAI</b> (Grok CLI) 2</span><span><b>Cursor</b> 1</span><span><b>Moonshot AI</b> (Kimi Code) 1</span>
+          <span><b>Cline</b> 1</span><span><b>Pydantic AI</b> 1</span><span><b>Google</b> (Antigravity) 1</span>
+        </div>
+        <details class="case">
+          <summary>Kimi Code CLI: project MCP config loaded without a trust check</summary>
+          <p>Kimi Code loaded a repository's project-level <code>.mcp.json</code> without asking whether the workspace was trusted. Opening a cloned repo could start its MCP servers, and in my case leak an environment bearer token to a URL the repo controlled.</p>
+          <p>Reported to Moonshot AI in July 2026 and through VulnCheck in November. VulnCheck closed it as covered by <a href="https://www.cve.org/CVERecord?id=CVE-2026-95660" rel="noopener">CVE-2026-95660</a>, which another researcher reported first and the same trust-prompt change fixed.</p>
+        </details>
+      </div>
+    </details>
+    <p class="notes">Counts are report groups (one group can cover several related findings) as of December 12, 2026.</p>
   </section>
 
 </div>
