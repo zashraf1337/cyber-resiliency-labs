@@ -102,10 +102,10 @@
     listed once a fix and a public advisory are out. Most are in AI agents, MCP servers and the
     frameworks around them. Older ones go back to my time at IBM X-Force and CrowdStrike. Each ID links to the public record.</p>
     <div class="stats">
-      <div class="stat"><b id="s-total">12</b><span>public advisories</span></div>
-      <div class="stat"><b id="s-cve">8</b><span>with a CVE</span></div>
+      <div class="stat"><b id="s-total">13</b><span>public advisories</span></div>
+      <div class="stat"><b id="s-cve">9</b><span>with a CVE</span></div>
       <div class="stat"><b id="s-crit">3</b><span>rated critical</span></div>
-      <div class="stat"><b id="s-prod">9</b><span>products</span></div>
+      <div class="stat"><b id="s-prod">10</b><span>products</span></div>
     </div>
   </div>
 </header>
@@ -232,6 +232,15 @@
           <td class="what" data-l="What it was">Android's Device Administrator code failed to update its admin map, so an app could pose as a device administrator and get around MDM restrictions. Fixed in Android 4.4.1.</td>
           <td class="credit" data-l="Credit">Finder (IBM X-Force)</td>
           <td data-l="Write-up"><a class="wu" href="/learn/security-research/how-to-cheat-your-mdm-compliance-without-a-password/">Read</a></td>
+        </tr>
+        <tr data-sev="high" data-cve="1">
+          <td class="date" data-l="Published">2012-08-30</td>
+          <td class="id" data-l="ID"><a href="https://www.cve.org/CVERecord?id=CVE-2012-2186" rel="noopener">CVE-2012-2186</a><small><a href="https://downloads.asterisk.org/pub/security/AST-2012-012.html" rel="noopener">AST-2012-012</a></small></td>
+          <td data-l="Product"><span class="prod">Asterisk PBX</span><span class="cls">Command execution · privilege escalation</span></td>
+          <td data-l="Severity"><span class="sev high">High</span><span class="score">9.0 · CVSS 2.0 (NVD; Asterisk: Minor)</span></td>
+          <td class="what" data-l="What it was">The Manager interface's Originate action could be used to run shell commands on the Asterisk host, so a user with only originate rights could act with system-level permissions.</td>
+          <td class="credit" data-l="Credit">Reporter (IBM X-Force)</td>
+          <td data-l="Write-up"><span class="wu none">—</span></td>
         </tr>
       </tbody>
     </table>
