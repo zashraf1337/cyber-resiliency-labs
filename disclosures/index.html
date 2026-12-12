@@ -51,6 +51,7 @@
   td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
   tr:hover td{background:#fafafa}
   td.date{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+  td.what{min-width:260px}
   td.id a{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;white-space:nowrap}
   td.id small{display:block;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
   .prod{font-weight:600;color:#13201a}
@@ -59,8 +60,8 @@
   .sev.critical{color:var(--crit);background:var(--crit-bg)}
   .sev.high{color:var(--high);background:var(--high-bg)}
   .sev.moderate{color:var(--mod);background:var(--mod-bg)}
-  .score{display:block;font-size:12px;color:var(--muted);margin-top:4px;white-space:nowrap}
-  .credit{font-size:13.5px;color:var(--muted);white-space:nowrap}
+  .score{display:block;font-size:12px;color:var(--muted);margin-top:4px;max-width:140px}
+  .credit{font-size:13.5px;color:var(--muted);max-width:130px}
   .wu{font-size:14px;white-space:nowrap}.wu.none{color:#b0b0b5}
   .empty{display:none;color:var(--muted);padding:20px 12px}
   .notes{font-size:14.5px;color:var(--muted);margin-top:18px;max-width:820px}
@@ -70,7 +71,7 @@
   .card p{color:var(--muted);font-size:16px;margin-bottom:10px}
   footer{padding:30px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line);text-align:center}
   .social-mini{display:inline-flex;gap:9px;align-items:center}.social-mini a{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:50%;color:var(--muted);border:1px solid var(--line);background:#fff;transition:.15s}.social-mini a:hover{color:var(--accent);border-color:var(--accent)}.social-mini svg{width:15px;height:15px;fill:currentColor}.social-foot{display:flex;justify-content:center;gap:9px;margin:0 auto 16px}
-  @media (max-width:820px){
+  @media (max-width:960px){
     h1{font-size:32px}
     .grid2{grid-template-columns:1fr}
     thead{display:none}
@@ -79,6 +80,7 @@
     td{border:0;padding:6px 14px}
     td[data-l]::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:600}
     tr:hover td{background:none}
+    td.what{min-width:0}.credit,.score{max-width:none}
   }
 </style>
 </head>
@@ -98,12 +100,12 @@
     <h1>Vulnerability disclosures</h1>
     <p class="lead">Security bugs I've found and reported to vendors and open-source maintainers,
     listed once a fix and a public advisory are out. Most are in AI agents, MCP servers and the
-    frameworks around them. Each ID links to the public record.</p>
+    frameworks around them. Older ones go back to my time at IBM X-Force and CrowdStrike. Each ID links to the public record.</p>
     <div class="stats">
-      <div class="stat"><b id="s-total">8</b><span>public advisories</span></div>
-      <div class="stat"><b id="s-cve">4</b><span>with a CVE</span></div>
-      <div class="stat"><b id="s-crit">2</b><span>rated critical</span></div>
-      <div class="stat"><b id="s-prod">6</b><span>projects</span></div>
+      <div class="stat"><b id="s-total">12</b><span>public advisories</span></div>
+      <div class="stat"><b id="s-cve">8</b><span>with a CVE</span></div>
+      <div class="stat"><b id="s-crit">3</b><span>rated critical</span></div>
+      <div class="stat"><b id="s-prod">9</b><span>products</span></div>
     </div>
   </div>
 </header>
@@ -128,7 +130,7 @@
           <td class="id" data-l="ID"><a href="https://www.cve.org/CVERecord?id=CVE-2026-148141" rel="noopener">CVE-2026-148141</a><small><a href="https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-7rc6-jpf2-2wcw" rel="noopener">GHSA-7rc6-jpf2-2wcw</a></small></td>
           <td data-l="Product"><span class="prod">Pydantic AI Harness</span><span class="cls">SSRF · egress policy bypass</span></td>
           <td data-l="Severity"><span class="sev high">High</span><span class="score">7.5 · CVSS 3.1</span></td>
-          <td data-l="What it was">Two browser tools applied the outbound network policy inconsistently, so a page the agent opened could make its browser reach private network services.</td>
+          <td class="what" data-l="What it was">Two browser tools applied the outbound network policy inconsistently, so a page the agent opened could make its browser reach private network services.</td>
           <td class="credit" data-l="Credit">Finder (shared)</td>
           <td data-l="Write-up"><span class="wu none">—</span></td>
         </tr>
@@ -137,7 +139,7 @@
           <td class="id" data-l="ID"><a href="https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-vv37-2wgg-9rq6" rel="noopener">GHSA-vv37-2wgg-9rq6</a></td>
           <td data-l="Product"><span class="prod">Git MCP server</span><span class="cls">Command execution</span></td>
           <td data-l="Severity"><span class="sev high">High</span><span class="score">Maintainer rating</span></td>
-          <td data-l="What it was">Child Git processes could pick up a repository-defined command during an operation, and that command ran with the server's permissions.</td>
+          <td class="what" data-l="What it was">Child Git processes could pick up a repository-defined command during an operation, and that command ran with the server's permissions.</td>
           <td class="credit" data-l="Credit">Reporter</td>
           <td data-l="Write-up"><span class="wu none">—</span></td>
         </tr>
@@ -146,7 +148,7 @@
           <td class="id" data-l="ID"><a href="https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-74v6-p7q4-hj96" rel="noopener">GHSA-74v6-p7q4-hj96</a></td>
           <td data-l="Product"><span class="prod">Git MCP server</span><span class="cls">Race condition · path escape</span></td>
           <td data-l="Severity"><span class="sev moderate">Moderate</span><span class="score">Maintainer rating</span></td>
-          <td data-l="What it was">The server checked its repository boundary before a concurrent config change, so file operations could reach outside the selected repository.</td>
+          <td class="what" data-l="What it was">The server checked its repository boundary before a concurrent config change, so file operations could reach outside the selected repository.</td>
           <td class="credit" data-l="Credit">Reporter</td>
           <td data-l="Write-up"><span class="wu none">—</span></td>
         </tr>
@@ -155,7 +157,7 @@
           <td class="id" data-l="ID"><a href="https://github.com/ogx-ai/ogx/security/advisories/GHSA-3mrj-pjvm-2qhh" rel="noopener">GHSA-3mrj-pjvm-2qhh</a></td>
           <td data-l="Product"><span class="prod">OGX starter distribution</span><span class="cls">Unauthenticated RCE</span></td>
           <td data-l="Severity"><span class="sev critical">Critical</span><span class="score">9.8 · CVSS 3.1</span></td>
-          <td data-l="What it was">The starter deployment could load untrusted model code while handling a network request, letting an unauthenticated caller run code on the server.</td>
+          <td class="what" data-l="What it was">The starter deployment could load untrusted model code while handling a network request, letting an unauthenticated caller run code on the server.</td>
           <td class="credit" data-l="Credit">Reporter</td>
           <td data-l="Write-up"><span class="wu none">—</span></td>
         </tr>
@@ -164,7 +166,7 @@
           <td class="id" data-l="ID"><a href="https://github.com/ogx-ai/ogx/security/advisories/GHSA-3gr4-w387-f3cw" rel="noopener">GHSA-3gr4-w387-f3cw</a></td>
           <td data-l="Product"><span class="prod">OGX</span><span class="cls">SSRF</span></td>
           <td data-l="Severity"><span class="sev high">High</span><span class="score">8.6 · CVSS 3.1</span></td>
-          <td data-l="What it was">Several server-side URL fetches accepted destinations they should have blocked, so requests from the server could reach internal services.</td>
+          <td class="what" data-l="What it was">Several server-side URL fetches accepted destinations they should have blocked, so requests from the server could reach internal services.</td>
           <td class="credit" data-l="Credit">Co-reporter</td>
           <td data-l="Write-up"><span class="wu none">—</span></td>
         </tr>
@@ -173,7 +175,7 @@
           <td class="id" data-l="ID"><a href="https://www.cve.org/CVERecord?id=CVE-2026-82021" rel="noopener">CVE-2026-82021</a></td>
           <td data-l="Product"><span class="prod">Hermes Agent</span><span class="cls">Supply chain · RCE</span></td>
           <td data-l="Severity"><span class="sev critical">Critical</span><span class="score">9.0 · CVSS 4.0</span></td>
-          <td data-l="What it was">The bundled MCP catalog pointed at a mutable upstream branch. If that upstream project was compromised, users installing the entry could run malicious code.</td>
+          <td class="what" data-l="What it was">The bundled MCP catalog pointed at a mutable upstream branch. If that upstream project was compromised, users installing the entry could run malicious code.</td>
           <td class="credit" data-l="Credit">Finder</td>
           <td data-l="Write-up"><span class="wu none">—</span></td>
         </tr>
@@ -182,7 +184,7 @@
           <td class="id" data-l="ID"><a href="https://www.cve.org/CVERecord?id=CVE-2026-82020" rel="noopener">CVE-2026-82020</a></td>
           <td data-l="Product"><span class="prod">Hermes Agent</span><span class="cls">Credential overwrite</span></td>
           <td data-l="Severity"><span class="sev high">High</span><span class="score">7.6 · CVSS 4.0</span></td>
-          <td data-l="What it was">The agent's file-write protections left its credential store writable, so untrusted message content could lead it to overwrite stored credentials.</td>
+          <td class="what" data-l="What it was">The agent's file-write protections left its credential store writable, so untrusted message content could lead it to overwrite stored credentials.</td>
           <td class="credit" data-l="Credit">Finder</td>
           <td data-l="Write-up"><span class="wu none">—</span></td>
         </tr>
@@ -191,35 +193,57 @@
           <td class="id" data-l="ID"><a href="https://www.cve.org/CVERecord?id=CVE-2026-49394" rel="noopener">CVE-2026-49394</a><small><a href="https://github.com/frappe/frappe/security/advisories/GHSA-r24j-xrj8-273q" rel="noopener">GHSA-r24j-xrj8-273q</a></small></td>
           <td data-l="Product"><span class="prod">Frappe Framework</span><span class="cls">Authorization bypass</span></td>
           <td data-l="Severity"><span class="sev high">High</span><span class="score">7.1 · CVSS 4.0 (CNA)</span></td>
-          <td data-l="What it was">Public workspace updates skipped the Workspace Manager permission check, so a user without that role could change a shared workspace page.</td>
+          <td class="what" data-l="What it was">Public workspace updates skipped the Workspace Manager permission check, so a user without that role could change a shared workspace page.</td>
           <td class="credit" data-l="Credit">Reporter</td>
           <td data-l="Write-up"><span class="wu none">—</span></td>
+        </tr>
+        <tr data-sev="critical" data-cve="1">
+          <td class="date" data-l="Published">2022-05-16</td>
+          <td class="id" data-l="ID"><a href="https://www.cve.org/CVERecord?id=CVE-2022-26776" rel="noopener">CVE-2022-26776</a><small><a href="https://support.apple.com/en-us/HT213257" rel="noopener">Apple HT213257</a></small></td>
+          <td data-l="Product"><span class="prod">Apple macOS and iOS</span><span class="cls">libresolv · memory safety</span></td>
+          <td data-l="Severity"><span class="sev critical">Critical</span><span class="score">9.8 · CVSS 3.1 (NVD)</span></td>
+          <td class="what" data-l="What it was">A bug in the libresolv DNS resolver library could let an attacker crash an app or run arbitrary code. Fixed in macOS Monterey 12.4, Big Sur 11.6.6 and iOS 15.5.</td>
+          <td class="credit" data-l="Credit">Co-finder (CrowdStrike)</td>
+          <td data-l="Write-up"><span class="wu none">—</span></td>
+        </tr>
+        <tr data-sev="high" data-cve="1">
+          <td class="date" data-l="Published">2022-04-12</td>
+          <td class="id" data-l="ID"><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-26788" rel="noopener">CVE-2022-26788</a></td>
+          <td data-l="Product"><span class="prod">Microsoft PowerShell</span><span class="cls">Elevation of privilege</span></td>
+          <td data-l="Severity"><span class="sev high">High</span><span class="score">7.8 · CVSS 3.1 (Microsoft: Important)</span></td>
+          <td class="what" data-l="What it was">A PowerShell flaw let a local user elevate privileges. Fixed in the April 2022 Patch Tuesday release.</td>
+          <td class="credit" data-l="Credit">Co-finder (CrowdStrike)</td>
+          <td data-l="Write-up"><span class="wu none">—</span></td>
+        </tr>
+        <tr data-sev="moderate" data-cve="1">
+          <td class="date" data-l="Published">2014-05-08</td>
+          <td class="id" data-l="ID"><a href="https://www.cve.org/CVERecord?id=CVE-2014-0116" rel="noopener">CVE-2014-0116</a><small><a href="https://cwiki.apache.org/confluence/display/WW/S2-022" rel="noopener">Apache S2-022</a></small></td>
+          <td data-l="Product"><span class="prod">Apache Struts 2</span><span class="cls">ClassLoader manipulation</span></td>
+          <td data-l="Severity"><span class="sev moderate">Moderate</span><span class="score">5.8 · CVSS 2.0 (NVD)</span></td>
+          <td class="what" data-l="What it was">With a wildcard cookie name, Struts' CookieInterceptor didn't block access to getClass, so a crafted request could manipulate the ClassLoader and change session state.</td>
+          <td class="credit" data-l="Credit">Reporter (IBM X-Force)</td>
+          <td data-l="Write-up"><a class="wu" href="/learn/security-research/struts-vulnerabilities-analysis-parameters-cookie-interceptors-impact-exploitation/">Read</a></td>
+        </tr>
+        <tr data-sev="high" data-cve="1">
+          <td class="date" data-l="Published">2014-04-03</td>
+          <td class="id" data-l="ID"><a href="https://www.cve.org/CVERecord?id=CVE-2014-0900" rel="noopener">CVE-2014-0900</a></td>
+          <td data-l="Product"><span class="prod">Android</span><span class="cls">MDM bypass · admin spoofing</span></td>
+          <td data-l="Severity"><span class="sev high">High</span><span class="score">8.8 · CVSS 3.0 (NVD)</span></td>
+          <td class="what" data-l="What it was">Android's Device Administrator code failed to update its admin map, so an app could pose as a device administrator and get around MDM restrictions. Fixed in Android 4.4.1.</td>
+          <td class="credit" data-l="Credit">Finder (IBM X-Force)</td>
+          <td data-l="Write-up"><a class="wu" href="/learn/security-research/how-to-cheat-your-mdm-compliance-without-a-password/">Read</a></td>
         </tr>
       </tbody>
     </table>
     <p class="empty" id="empty">No disclosures match that filter.</p>
 
     <div class="notes">
-      <p>Dates are when the vendor's advisory went public. Scores are the ones published with each advisory. Frappe rated CVE-2026-49394 Moderate; the CVE numbering authority rated it High 7.1. The Pydantic AI and consolidated OGX scores cover the combined advisories, which credit other researchers too.</p>
+      <p>Dates are when the vendor's advisory went public (for CVE-2014-0900, when the write-up was published; the CVE was assigned in 2018). Scores are the ones published with each advisory, or NVD's where the vendor gave none. Frappe rated CVE-2026-49394 Moderate; the CVE numbering authority rated it High 7.1. The Pydantic AI and consolidated OGX scores cover the combined advisories, which credit other researchers too.</p>
       <p>More reports are in coordinated disclosure with vendors. They'll be added here once fixes ship and the vendor publishes.</p>
       <p>Last checked December 12, 2026.</p>
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="grid2">
-      <div class="card">
-        <h2>How I disclose</h2>
-        <p>I report privately to the maintainer or vendor PSIRT first, through GitHub private vulnerability reporting or the vendor's security contact. Details stay private until a fix ships and the vendor publishes an advisory.</p>
-        <p>Where a write-up adds something beyond the advisory (root cause, how it was found, how to test for it), it's linked in the table.</p>
-      </div>
-      <div class="card">
-        <h2>Contact</h2>
-        <p>Maintainers and vendors can reach me at <a href="mailto:zubair@crlab.ca">zubair@crlab.ca</a>, or on GitHub as <a href="https://github.com/zashraf1337" rel="noopener">@zashraf1337</a>.</p>
-        <p>Earlier research (malware teardowns, memory forensics, vulnerability analysis from my IBM X-Force years) is in the <a href="/learn/security-research/">research archive</a>.</p>
-      </div>
-    </div>
-  </section>
 </div>
 
 <footer><div class="social-mini social-foot"><a href="https://www.youtube.com/channel/UCQ1PDMYSh8m6vvw_57r52Tw" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a><a href="https://x.com/zashraf1337" target="_blank" rel="noopener" aria-label="X (@zashraf1337)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://www.linkedin.com/in/zubairashraf/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></div>
