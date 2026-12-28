@@ -19,7 +19,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Vulnerability disclosures","url":"https://crlab.ca/disclosures/","dateModified":"2026-12-12","mainEntity":{"@type":"Person","name":"Zubair Ashraf","alternateName":"zashraf1337","url":"https://crlab.ca/","sameAs":["https://github.com/zashraf1337","https://x.com/zashraf1337","https://www.linkedin.com/in/zubairashraf/"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Vulnerability disclosures","url":"https://crlab.ca/disclosures/","dateModified":"2026-12-28","mainEntity":{"@type":"Person","name":"Zubair Ashraf","alternateName":"zashraf1337","url":"https://crlab.ca/","sameAs":["https://github.com/zashraf1337","https://x.com/zashraf1337","https://www.linkedin.com/in/zubairashraf/"]}}</script>
 <style>
   :root{--bg:#ffffff;--soft:#f5f5f7;--ink:#1d1d1f;--muted:#6e6e73;--accent:#1f6b4a;--line:#d2d2d7;
         --crit:#9b1c1c;--crit-bg:#fde8e8;--high:#9a4a00;--high-bg:#fdecd9;--mod:#7a6400;--mod-bg:#fbf3cf;}
@@ -92,7 +92,7 @@
   details.case p{margin:8px 0 0}
   footer{padding:30px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line);text-align:center}
   .social-mini{display:inline-flex;gap:9px;align-items:center}.social-mini a{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:50%;color:var(--muted);border:1px solid var(--line);background:#fff;transition:.15s}.social-mini a:hover{color:var(--accent);border-color:var(--accent)}.social-mini svg{width:15px;height:15px;fill:currentColor}.social-foot{display:flex;justify-content:center;gap:9px;margin:0 auto 16px}
-  @media (max-width:960px){
+  @media (max-width:1080px){
     h1{font-size:32px}
     .grid2{grid-template-columns:1fr}
     thead{display:none}
@@ -123,11 +123,11 @@
     listed once a fix and a public advisory are out. Most are in AI agents, MCP servers and the
     frameworks around them. Older ones go back to my time at IBM X-Force and CrowdStrike. Each ID links to the public record.</p>
     <div class="stats">
-      <div class="stat"><b id="s-total">13</b><span>public advisories</span></div>
+      <div class="stat"><b id="s-total">14</b><span>public advisories</span></div>
       <div class="stat"><b id="s-cve">9</b><span>with a CVE</span></div>
       <div class="stat"><b id="s-crit">3</b><span>rated critical</span></div>
-      <div class="stat"><b id="s-prod">10</b><span>products</span></div>
-      <a class="stat hl" href="#beyond"><b>85</b><span>reports filed in 2026 · 43 still open →</span></a>
+      <div class="stat"><b id="s-prod">11</b><span>products</span></div>
+      <a class="stat hl" href="#beyond"><b>85+</b><span>reports filed in 2026 · most not public yet →</span></a>
     </div>
   </div>
 </header>
@@ -147,6 +147,15 @@
       <tbody>
         <!-- One row per public advisory, newest first. To link a blog post, replace the
              <span class="wu none">—</span> cell content with <a class="wu" href="/learn/...">Read</a>. -->
+        <tr data-sev="moderate" data-cve="0">
+          <td class="date" data-l="Published">2026-12-21</td>
+          <td class="id" data-l="ID"><a href="https://github.com/schmitech/orbit/security/advisories/GHSA-95j5-cvrx-mpcq" rel="noopener">GHSA-95j5-cvrx-mpcq</a></td>
+          <td data-l="Product"><span class="prod">ORBIT AI gateway</span><span class="cls">Command execution · fix bypass</span></td>
+          <td data-l="Severity"><span class="sev moderate">Moderate</span><span class="score">Maintainer rating</span></td>
+          <td class="what" data-l="What it was">A signed-in operator who wasn't an admin could run commands as the ORBIT service user, because deleting or toggling an adapter skipped the config check an earlier fix had added. Fixed in 2.3.5.</td>
+          <td class="credit" data-l="Credit">Reporter</td>
+          <td data-l="Write-up"><span class="wu none">—</span></td>
+        </tr>
         <tr data-sev="high" data-cve="1">
           <td class="date" data-l="Published">2026-12-09</td>
           <td class="id" data-l="ID"><a href="https://www.cve.org/CVERecord?id=CVE-2026-148141" rel="noopener">CVE-2026-148141</a><small><a href="https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-7rc6-jpf2-2wcw" rel="noopener">GHSA-7rc6-jpf2-2wcw</a></small></td>
@@ -271,15 +280,15 @@
     <div class="notes">
       <p>Dates are when the vendor's advisory went public (for CVE-2014-0900, when the write-up was published; the CVE was assigned in 2018). Scores are the ones published with each advisory, or NVD's where the vendor gave none. Frappe rated CVE-2026-49394 Moderate; the CVE numbering authority rated it High 7.1. The Pydantic AI and consolidated OGX scores cover the combined advisories, which credit other researchers too.</p>
       <p>More reports are in coordinated disclosure with vendors. They'll be added here once fixes ship and the vendor publishes.</p>
-      <p>Last checked December 12, 2026.</p>
+      <p>Last checked December 28, 2026.</p>
     </div>
   </section>
 
   <section class="beyond" id="beyond">
     <h2>Beyond the public record</h2>
-    <p class="intro">Since early 2026 I've filed 85 reports with vendors and maintainers, including the 2026 advisories above. Most aren't public yet, so they're summarized here by vendor only. Details go up once a fix ships and the vendor publishes.</p>
+    <p class="intro">By December 12, 2026 I'd filed 85 reports with vendors and maintainers this year. The counts here are from that date and include the 2026 advisories above, except ORBIT, which I reported later. Most aren't public yet, so they're summarized here by vendor only. Details go up once a fix ships and the vendor publishes.</p>
     <div class="bstats">
-      <div class="stat"><b>85</b><span>reports filed in 2026</span></div>
+      <div class="stat"><b>85</b><span>reports filed by Dec 12</span></div>
       <div class="stat"><b>43</b><span>open with vendors</span></div>
       <div class="stat"><b>17</b><span>accepted or fixed</span></div>
       <div class="stat"><b>14</b><span>found independently (duplicates)</span></div>
