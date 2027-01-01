@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zeus Analysis – Memory Forensics Via Volatility | CR Labs</title>
 <meta name="description" content="I am planning to do a blog series on Malware Analysis using the Zeus sample that I recently received in an email. The idea is not only to share what it…">
@@ -247,7 +249,7 @@
 
  <pre><code>MakeName(0x03011008, "ADVAPI32.dll.InitiateSystemShutdownExW");</code></pre>
 
- <pre><code>Edit: Michael Hale Ligh (<a style="text-transform: none; background-color: #ffffff; text-indent: 0px; letter-spacing: normal; font: 12px arial, sans-serif; direction: ltr; white-space: normal; color: #999999; word-spacing: 0px; text-decoration: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px;" href="https://twitter.com/i/redirect?url=https%3A%2F%2Ftwitter.com%2FiMHLv2&amp;sig=28d6c74275ce53d790da4a231edcb44603452a3f&amp;uid=393783795&amp;iid=d216ae3d-7bda-406a-b55a-1b853a4aab99&amp;nid=6+281&amp;t=1" target="_blank">@iMHLv2</a>) pointed out that idc script is still outputted with <span style="text-transform: none; background-color: #ffffff; text-indent: 0px; letter-spacing: normal; display: inline !important; font: 13px arial, sans-serif; white-space: normal; float: none; color: #222222; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px;">--output=idc [--output-file=test.idc]</span></code></pre>
+ <pre><code>Edit: Michael Hale Ligh (<a style="text-transform: none; background-color: #ffffff; text-indent: 0px; letter-spacing: normal; font: 12px arial, sans-serif; direction: ltr; white-space: normal; color: #999999; word-spacing: 0px; text-decoration: none; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px;" href="https://twitter.com/i/redirect?url=https%3A%2F%2Ftwitter.com%2FiMHLv2&amp;sig=28d6c74275ce53d790da4a231edcb44603452a3f&amp;uid=393783795&amp;iid=d216ae3d-7bda-406a-b55a-1b853a4aab99&amp;nid=6+281&amp;t=1" target="_blank" rel="noopener noreferrer">@iMHLv2</a>) pointed out that idc script is still outputted with <span style="text-transform: none; background-color: #ffffff; text-indent: 0px; letter-spacing: normal; display: inline !important; font: 13px arial, sans-serif; white-space: normal; float: none; color: #222222; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px;">--output=idc [--output-file=test.idc]</span></code></pre>
 
 </blockquote>
 <p>We can then open the binary dumped by malfind in IDA (make sure you select open as a Binary File, and not the default “Portable Executable ..”, as the header is usually corrupted or not available and IDA may get confused. Don’t forget to rebase the binary to correspond to the the address it is loaded in memory. After that you can do</p>
