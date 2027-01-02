@@ -1,10 +1,18 @@
 version: 2
 updates:
+  # One grouped pull request per ecosystem, so open PRs never pile up
+  # and block newer updates (Dependabot stops at 5 open).
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
   - package-ecosystem: npm
     directory: /social
     schedule:
       interval: weekly
+    groups:
+      npm:
+        patterns: ["*"]

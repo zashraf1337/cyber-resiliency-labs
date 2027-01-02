@@ -1,3 +1,7 @@
 # GitHub Pages (Jekyll) skips dot-folders unless listed here.
 include:
   - .well-known
+# Working folders kept in the repo but not published on crlab.ca.
+exclude:
+  - social
+  - syndication
